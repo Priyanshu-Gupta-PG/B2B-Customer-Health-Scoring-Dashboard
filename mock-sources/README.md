@@ -32,8 +32,8 @@ Express app (own `package.json` + `vercel.json`) for Vercel deployment.
 API details are **not** shown on the main page. Open **Developer Settings** on
 each site to reveal masked endpoint/body/env values, then **Reveal** or **Copy**.
 
-`GET` without a body returns the built-in demo catalog (for the website UI).
-`POST` with an `accounts` array is what the dashboard backend uses.
+`GET` without a body returns the built-in demo catalog of **50 accounts** (for the website UI and dashboard portfolio sync).
+`POST` with an `accounts` array is what the dashboard backend uses when posting a custom list.
 
 ## Vercel (live)
 
