@@ -4,6 +4,10 @@ import { logger } from "./infrastructure/logger.js";
 import { prisma } from "./infrastructure/prisma.js";
 import { seedIfEmpty } from "./bootstrap/demoSeed.js";
 import { backfillScoreHistoryIfSparse } from "./bootstrap/historyBackfill.js";
+import {
+  portfolioNeedsMockReplace,
+  replacePortfolioFromMockWebsites,
+} from "./workers/portfolioSync.js";
 import { startCron } from "./workers/cronManager.js";
 
 async function main() {
@@ -16,6 +20,20 @@ async function main() {
       if (result.seeded) logger.info("Boot seed finished");
     } catch (err) {
       logger.error({ err }, "Boot seed failed — API will start anyway");
+    }
+  }
+
+  // Replace locally-generated Meridian/Vandelay-style accounts with the mock-website catalog.
+  if (process.env.REPLACE_PORTFOLIO_FROM_MOCKS !== "false") {
+    try {
+      const needsReplace =
+        process.env.REPLACE_PORTFOLIO_FROM_MOCKS === "true" || (await portfolioNeedsMockReplace());
+      if (needsReplace) {
+        const result = await replacePortfolioFromMockWebsites({ backfillHistory: true });
+        logger.info(result, "Boot portfolio replace from mock websites finished");
+      }
+    } catch (err) {
+      logger.error({ err }, "Portfolio replace from mock websites failed — API will start anyway");
     }
   }
 

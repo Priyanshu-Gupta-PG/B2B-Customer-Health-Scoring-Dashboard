@@ -28,16 +28,17 @@ import {
   mulberry32,
   type SeedAccount,
 } from "./seed";
-import { fetchMetricsFromMockSources } from "./mockSources";
+import { fetchCatalogFromMockSources } from "./mockSources";
+import { MOCK_WEBSITE_CATALOG } from "./seed";
 
 /**
  * In-memory mock database. Rules, audit log and sync metadata persist to localStorage so
- * admin changes survive a refresh; accounts are rebuilt from the deterministic seed.
+ * admin changes survive a refresh; accounts come from the mock-website catalog.
  */
 
-const STORAGE_KEY = "hd.mock.state.v2";
+const STORAGE_KEY = "hd.mock.state.v3";
 const SEED = 20260903;
-const ACCOUNT_COUNT = 150;
+const ACCOUNT_COUNT = MOCK_WEBSITE_CATALOG.length;
 
 interface PersistedState {
   rules: ScoringRule[];
@@ -464,23 +465,39 @@ class MockDb {
 
   // ---------- system ----------
 
-  /** Pull metrics for every account from the three live mock websites. */
+  /** Replace the portfolio from the three live mock websites and apply their metrics. */
   async hydrateFromMockWebsites(): Promise<number> {
-    const fetched = await fetchMetricsFromMockSources(
-      this.accounts.map((a) => ({
-        id: a.id,
-        domain: a.domain,
-        company_name: a.company_name,
-      })),
-    );
-    let updated = 0;
-    for (const acc of this.accounts) {
-      const metrics = fetched.get(acc.id);
-      if (!metrics) continue;
-      acc.raw = { ...metrics };
-      this.rawOverrides[acc.id] = { ...acc.raw };
-      updated += 1;
+    const catalog = await fetchCatalogFromMockSources();
+    if (catalog.length === 0) return 0;
+
+    const byId = new Map(this.accounts.map((a) => [a.id, a]));
+    const next: SeedAccount[] = [];
+    for (const row of catalog) {
+      const existing = byId.get(row.id);
+      const base =
+        existing ??
+        buildSeedAccounts(1, this.rand).find((a) => a.id === row.id) ??
+        ({
+          id: row.id,
+          company_name: row.company_name,
+          domain: row.domain,
+          plan: "Growth" as const,
+          owner_csm: "Sarah Lopez",
+          arr: 36_000,
+          created_at: new Date().toISOString(),
+          last_active_at: new Date().toISOString(),
+          raw: { product_usage: 0, support_tickets: 0, overdue_invoice: 0 },
+          history: new Array(90).fill(0),
+        } satisfies SeedAccount);
+
+      base.company_name = row.company_name;
+      base.domain = row.domain;
+      base.raw = { ...row.metrics };
+      this.rawOverrides[row.id] = { ...base.raw };
+      next.push(base);
     }
+
+    this.accounts = next;
     this.recalculateAll();
     for (const acc of this.accounts) {
       const score = this.scores.get(acc.id) ?? 0;
@@ -488,7 +505,7 @@ class MockDb {
     }
     this.lastSyncAt = new Date().toISOString();
     this.save();
-    return updated;
+    return next.length;
   }
 
   triggerIngest(actor: AuthUser) {
