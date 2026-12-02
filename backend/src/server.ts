@@ -4,6 +4,7 @@ import { logger } from "./infrastructure/logger.js";
 import { prisma } from "./infrastructure/prisma.js";
 import { seedIfEmpty } from "./bootstrap/demoSeed.js";
 import { backfillScoreHistoryIfSparse } from "./bootstrap/historyBackfill.js";
+import { promoteGoogleAdmins } from "./bootstrap/promoteGoogleAdmins.js";
 import { startCron } from "./workers/cronManager.js";
 
 async function main() {
@@ -17,6 +18,13 @@ async function main() {
     } catch (err) {
       logger.error({ err }, "Boot seed failed — API will start anyway");
     }
+  }
+
+  // Ensure OJT owner Gmail accounts are admin even if they signed up earlier as CSM.
+  try {
+    await promoteGoogleAdmins();
+  } catch (err) {
+    logger.error({ err }, "Google admin promote failed — API will start anyway");
   }
 
   // PRD F-008 / US-004 — fill missing daily snapshots so 30/60/90 charts have data on live DBs.

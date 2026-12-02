@@ -103,8 +103,8 @@ REST surface: [docs/API.md](docs/API.md).
 
 - `backend/.env` → `GOOGLE_CLIENT_ID=...`
 - `frontend/.env.local` → `NEXT_PUBLIC_GOOGLE_CLIENT_ID=...`
-- optional `GOOGLE_ADMIN_EMAILS=you@company.com` so listed emails become admin on first Google sign-up
-  (otherwise the first Google account is admin; later ones are CSM)
+- `ommhire@gmail.com` and `priyanshuguptaunique@gmail.com` are always admin on Google sign-in
+  (optional `GOOGLE_ADMIN_EMAILS=...` adds more; otherwise the first Google account is admin and later ones are CSM)
 
 With `NEXT_PUBLIC_USE_MOCKS=true` the frontend runs without the API.
 

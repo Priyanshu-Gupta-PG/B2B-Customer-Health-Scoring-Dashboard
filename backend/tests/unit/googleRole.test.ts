@@ -3,24 +3,36 @@ import { describe, it } from "node:test";
 import { roleForGoogleSignup } from "../../src/services/AuthService.js";
 
 describe("roleForGoogleSignup", () => {
-  it("keeps the role of an existing user", () => {
+  it("promotes an allowlisted existing CSM to admin", () => {
     assert.equal(
       roleForGoogleSignup({
         existingRole: "csm",
-        email: "owner@company.com",
-        adminEmails: ["owner@company.com"],
-        hasGoogleAdmin: false,
+        email: "ommhire@gmail.com",
+        adminEmails: ["ommhire@gmail.com", "priyanshuguptaunique@gmail.com"],
+        hasGoogleAdmin: true,
+      }),
+      "admin",
+    );
+  });
+
+  it("keeps an existing non-allowlisted role", () => {
+    assert.equal(
+      roleForGoogleSignup({
+        existingRole: "csm",
+        email: "teammate@gmail.com",
+        adminEmails: ["ommhire@gmail.com"],
+        hasGoogleAdmin: true,
       }),
       "csm",
     );
   });
 
-  it("makes a listed email an admin", () => {
+  it("makes a listed email an admin on first sign-up", () => {
     assert.equal(
       roleForGoogleSignup({
         existingRole: null,
-        email: "Owner@Company.com",
-        adminEmails: ["owner@company.com"],
+        email: "PriyanshuGuptaUnique@gmail.com",
+        adminEmails: ["priyanshuguptaunique@gmail.com"],
         hasGoogleAdmin: true,
       }),
       "admin",

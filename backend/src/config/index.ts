@@ -51,6 +51,12 @@ function loadOrCreateDevKeys() {
 
 const keys = loadOrCreateDevKeys();
 
+/** OJT owner emails — always admin for Google sign-in (case-insensitive). */
+export const DEFAULT_GOOGLE_ADMIN_EMAILS = [
+  "ommhire@gmail.com",
+  "priyanshuguptaunique@gmail.com",
+] as const;
+
 export const config = {
   port: Number(process.env.PORT ?? 4000),
   nodeEnv: process.env.NODE_ENV ?? "development",
@@ -68,11 +74,19 @@ export const config = {
   productMockUrl: process.env.PRODUCT_MOCK_URL || DEFAULT_PRODUCT_MOCK_URL,
   /** Google OAuth Web Client ID (GIS / ID token audience). */
   googleClientId: process.env.GOOGLE_CLIENT_ID?.trim() ?? "",
-  /** Comma-separated emails that always receive admin on first Google sign-up. */
-  googleAdminEmails: (process.env.GOOGLE_ADMIN_EMAILS ?? "")
-    .split(",")
-    .map((email) => email.trim().toLowerCase())
-    .filter(Boolean),
+  /**
+   * Emails that always receive admin on Google sign-in (including existing CSM accounts).
+   * Defaults include the OJT owner accounts; merge with optional GOOGLE_ADMIN_EMAILS.
+   */
+  googleAdminEmails: Array.from(
+    new Set([
+      ...DEFAULT_GOOGLE_ADMIN_EMAILS,
+      ...(process.env.GOOGLE_ADMIN_EMAILS ?? "")
+        .split(",")
+        .map((email) => email.trim().toLowerCase())
+        .filter(Boolean),
+    ]),
+  ),
   /** Slack-compatible webhook for Critical health transitions (PRD F-010). */
   alertWebhookUrl: process.env.ALERT_WEBHOOK_URL?.trim() ?? "",
   /** Mock CRM endpoint for pushing scores (PRD F-009). Empty disables sync. */

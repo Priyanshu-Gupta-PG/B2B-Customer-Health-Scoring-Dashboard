@@ -18,9 +18,10 @@ export function roleForGoogleSignup(opts: {
   adminEmails: readonly string[];
   hasGoogleAdmin: boolean;
 }): "admin" | "csm" {
-  if (opts.existingRole) return opts.existingRole;
   const email = opts.email.trim().toLowerCase();
+  // Allowlisted owner emails always get admin (even if they signed up earlier as CSM).
   if (opts.adminEmails.includes(email)) return "admin";
+  if (opts.existingRole) return opts.existingRole;
   if (!opts.hasGoogleAdmin) return "admin";
   return "csm";
 }
@@ -111,6 +112,8 @@ export async function loginWithGoogle(idToken: string) {
           googleSub: identity.sub,
           email: identity.email,
           name: identity.name ?? existing.name,
+          // Promote allowlisted emails (e.g. OJT owners) from CSM → admin on next Google login.
+          ...(role !== existing.role ? { role } : {}),
         },
       })
     : await prisma.adminUser.create({
