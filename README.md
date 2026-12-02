@@ -108,8 +108,10 @@ REST surface: [docs/API.md](docs/API.md).
 
 With `NEXT_PUBLIC_USE_MOCKS=true` the frontend runs without the API.
 
-Admin **Trigger ingestion** on Settings pulls fresh random metrics from the three
-mock websites, recalculates 0–100 health scores, and updates the dashboard.
+Admin **Trigger ingestion** on Settings pulls the account catalog + fresh metrics
+from the three mock websites (Ledger Wire / Desk Relay / Signal Meter), replaces
+the portfolio with those accounts, recalculates 0–100 health scores, and updates
+the dashboard. Locally invented Meridian/Vandelay-style seed rows are no longer used.
 
 ## Render (production)
 

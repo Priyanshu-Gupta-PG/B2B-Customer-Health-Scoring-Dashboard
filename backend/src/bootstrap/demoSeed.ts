@@ -1,9 +1,7 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "../infrastructure/prisma.js";
-import { fetchMetricsFromMockSources } from "../workers/mockSources.js";
-import { recalculateAll } from "../engine/RecalculationService.js";
 import { logger } from "../infrastructure/logger.js";
-import { backfillScoreHistory } from "./historyBackfill.js";
+import { replacePortfolioFromMockWebsites } from "../workers/portfolioSync.js";
 
 function mulberry32(seed: number) {
   let a = seed >>> 0;
@@ -28,25 +26,9 @@ function makeUuid(rand: () => number) {
   return out;
 }
 
-const PREFIXES = [
-  "Acme", "Northwind", "Globex", "Initech", "Umbrella", "Vandelay", "Stark", "Wayne", "Hooli",
-  "Pied Piper", "Aperture", "Cyberdyne", "Soylent", "Tyrell", "Wonka", "Massive", "Dunder",
-  "Bluth", "Sterling", "Prestige", "Oceanic", "Virtucon", "Gringotts", "Monarch", "Lumon",
-  "Vehement", "Arasaka", "Weyland", "Rekall", "Nakatomi", "Zorg", "Oscorp", "Ollivander",
-  "Kaiba", "Shinra", "Abstergo", "Blackwood", "Helix", "Nimbus", "Quantum", "Vertex", "Zenith",
-  "Harbor", "Beacon", "Summit", "Cobalt", "Granite", "Ember", "Juniper", "Meridian",
-];
-const SUFFIXES = [
-  "Corp", "Labs", "Systems", "Technologies", "Industries", "Dynamics", "Holdings", "Software",
-  "Networks", "Logistics", "Analytics", "Health", "Capital", "Robotics", "Cloud", "Digital",
-];
-const PLANS = ["Starter", "Growth", "Business", "Enterprise"] as const;
-const CSMS = ["Sarah Lopez", "Marcus Reed", "Priya Nair", "Tom Becker", "Elena Rossi"];
-
-/** Full demo portfolio seed. Wipes existing demo tables. */
+/** Full demo seed. Wipes demo tables, then builds the portfolio from the mock websites. */
 export async function runDemoSeed() {
   const rand = mulberry32(20260903);
-  const count = Number(process.env.SEED_ACCOUNT_COUNT ?? 50);
   const adminHash = await bcrypt.hash("Admin123!", 12);
   const csmHash = await bcrypt.hash("Csm12345!", 12);
 
@@ -94,66 +76,10 @@ export async function runDemoSeed() {
     })),
   });
 
-  const used = new Set<string>();
-  const now = Date.now();
-  const DAY = 86_400_000;
-  const accountRefs: { id: string; domain: string; company_name: string }[] = [];
-
-  while (used.size < count) {
-    const name = `${PREFIXES[Math.floor(rand() * PREFIXES.length)]} ${SUFFIXES[Math.floor(rand() * SUFFIXES.length)]}`;
-    if (used.has(name)) continue;
-    used.add(name);
-
-    const plan = PLANS[Math.floor(rand() * PLANS.length)];
-    const planBase = { Starter: 6_000, Growth: 24_000, Business: 72_000, Enterprise: 180_000 }[plan];
-    const arr = Math.round((planBase * (0.6 + rand() * 1.4)) / 100) * 100;
-    const inactiveDays = Math.floor(rand() * 14);
-    const createdDaysAgo = 120 + Math.floor(rand() * 700);
-    const id = makeUuid(rand);
-    const domain = `${name.toLowerCase().replace(/[^a-z0-9]+/g, "")}.com`;
-
-    await prisma.account.create({
-      data: {
-        id,
-        companyName: name,
-        domain,
-        plan,
-        ownerCsm: CSMS[Math.floor(rand() * CSMS.length)],
-        arr,
-        currentScore: 0,
-        healthStatus: "Critical",
-        lastActiveAt: new Date(now - inactiveDays * DAY - Math.floor(rand() * DAY)),
-        createdAt: new Date(now - createdDaysAgo * DAY),
-      },
-    });
-    accountRefs.push({ id, domain, company_name: name });
-  }
-
-  logger.info({ accounts: accountRefs.length }, "Created accounts; fetching metrics from mock websites");
-  const fetched = await fetchMetricsFromMockSources(accountRefs);
-  if (fetched.size === 0) {
-    throw new Error("Mock websites returned no metrics — seed aborted");
-  }
+  logger.info("Seeding portfolio from Stripe / Zendesk / Product mock websites");
+  const portfolio = await replacePortfolioFromMockWebsites({ backfillHistory: true });
 
   const recordedAt = new Date();
-  let applied = 0;
-  for (const account of accountRefs) {
-    const metrics = fetched.get(account.id);
-    if (!metrics) continue;
-    await prisma.accountMetric.createMany({
-      data: [
-        { accountId: account.id, sourceApi: "product", metricType: "product_usage", metricValue: metrics.product_usage, recordedAt },
-        { accountId: account.id, sourceApi: "zendesk", metricType: "support_tickets", metricValue: metrics.support_tickets, recordedAt },
-        { accountId: account.id, sourceApi: "stripe", metricType: "overdue_invoice", metricValue: metrics.overdue_invoice, recordedAt },
-      ],
-    });
-    applied += 1;
-  }
-
-  const { accounts: scored } = await recalculateAll();
-  // recalculateAll upserts today's snapshot; backfill the prior 89 days for US-004 charts.
-  const history = await backfillScoreHistory(90);
-
   await prisma.systemState.create({
     data: { id: "singleton", cronStatus: "idle", lastIngestionAt: recordedAt },
   });
@@ -166,13 +92,13 @@ export async function runDemoSeed() {
       metricName: "overdue_invoice",
       beforeState: { weight_percentage: 20 },
       afterState: { weight_percentage: 30 },
-      createdAt: new Date(now - 19 * DAY),
+      createdAt: new Date(Date.now() - 19 * 86_400_000),
     },
   });
 
   logger.info(
-    { accounts: accountRefs.length, applied, scored, historyInserted: history.inserted },
-    "Demo seed complete",
+    { accounts: portfolio.catalog, scored: portfolio.scored, historyInserted: portfolio.historyInserted },
+    "Demo seed complete (portfolio from mock websites)",
   );
 }
 

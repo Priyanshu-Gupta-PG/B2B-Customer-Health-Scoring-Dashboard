@@ -24,19 +24,21 @@ export function makeUuid(rand: () => number) {
   return out;
 }
 
-const PREFIXES = [
-  "Acme", "Northwind", "Globex", "Initech", "Umbrella", "Vandelay", "Stark", "Wayne", "Hooli",
-  "Pied Piper", "Aperture", "Cyberdyne", "Soylent", "Tyrell", "Wonka", "Massive", "Dunder",
-  "Bluth", "Sterling", "Prestige", "Oceanic", "Virtucon", "Gringotts", "Monarch", "Lumon",
-  "Vehement", "Arasaka", "Weyland", "Rekall", "Nakatomi", "Zorg", "Oscorp", "Ollivander",
-  "Kaiba", "Shinra", "Abstergo", "Blackwood", "Helix", "Nimbus", "Quantum", "Vertex", "Zenith",
-  "Harbor", "Beacon", "Summit", "Cobalt", "Granite", "Ember", "Juniper", "Meridian",
-];
-
-const SUFFIXES = [
-  "Corp", "Labs", "Systems", "Technologies", "Industries", "Dynamics", "Holdings", "Software",
-  "Networks", "Logistics", "Analytics", "Health", "Capital", "Robotics", "Cloud", "Digital",
-];
+/** Same catalog the Stripe / Zendesk / Product mock websites expose on GET. */
+export const MOCK_WEBSITE_CATALOG = [
+  { id: "demo-acme", domain: "acmecorp.com", company_name: "Acme Corp" },
+  { id: "demo-northwind", domain: "northwindlabs.com", company_name: "Northwind Labs" },
+  { id: "demo-globex", domain: "globexsystems.com", company_name: "Globex Systems" },
+  { id: "demo-initech", domain: "initechtechnologies.com", company_name: "Initech Technologies" },
+  { id: "demo-umbrella", domain: "umbrelladigital.com", company_name: "Umbrella Digital" },
+  { id: "demo-stark", domain: "starkindustries.com", company_name: "Stark Industries" },
+  { id: "demo-wayne", domain: "wayneenterprises.com", company_name: "Wayne Enterprises" },
+  { id: "demo-hooli", domain: "hoolisoftware.com", company_name: "Hooli Software" },
+  { id: "demo-piedpiper", domain: "piedpipercloud.com", company_name: "Pied Piper Cloud" },
+  { id: "demo-aperture", domain: "aperturesystems.com", company_name: "Aperture Systems" },
+  { id: "demo-tyrell", domain: "tyrellrobotics.com", company_name: "Tyrell Robotics" },
+  { id: "demo-wonka", domain: "wonkatechnologies.com", company_name: "Wonka Technologies" },
+] as const;
 
 const PLANS = ["Starter", "Growth", "Business", "Enterprise"] as const;
 const CSMS = ["Sarah Lopez", "Marcus Reed", "Priya Nair", "Tom Becker", "Elena Rossi"];
@@ -99,32 +101,25 @@ export function defaultRules(rand: () => number): ScoringRule[] {
 }
 
 /**
- * Company roster only — metric values start at 0 and must be filled from the
- * live Stripe / Zendesk / product mock websites (see mockSources.ts).
+ * Portfolio from the mock-website catalog — metric values start at 0 and are
+ * filled from the live Stripe / Zendesk / product feeds (see mockSources.ts).
  */
-export function buildSeedAccounts(count: number, rand: () => number): SeedAccount[] {
-  const used = new Set<string>();
+export function buildSeedAccounts(_count: number, rand: () => number): SeedAccount[] {
   const out: SeedAccount[] = [];
   const now = Date.now();
   const DAY = 86_400_000;
 
-  while (out.length < count) {
-    const name = `${PREFIXES[Math.floor(rand() * PREFIXES.length)]} ${
-      SUFFIXES[Math.floor(rand() * SUFFIXES.length)]
-    }`;
-    if (used.has(name)) continue;
-    used.add(name);
-
+  for (const row of MOCK_WEBSITE_CATALOG) {
     const plan = PLANS[Math.floor(rand() * PLANS.length)];
-    const planBase = { Starter: 6_000, Growth: 24_000, Business: 72_000, Enterprise: 180_000 }[plan];
-    const arr = Math.round((planBase * (0.6 + rand() * 1.4)) / 100) * 100;
+    const planBase = { Starter: 12_000, Growth: 36_000, Business: 96_000, Enterprise: 240_000 }[plan];
+    const arr = planBase + Math.floor(rand() * 40) * 100;
     const inactiveDays = Math.floor(rand() * 14);
     const createdDaysAgo = 120 + Math.floor(rand() * 700);
 
     out.push({
-      id: makeUuid(rand),
-      company_name: name,
-      domain: `${name.toLowerCase().replace(/[^a-z0-9]+/g, "")}.com`,
+      id: row.id,
+      company_name: row.company_name,
+      domain: row.domain,
       plan,
       owner_csm: CSMS[Math.floor(rand() * CSMS.length)],
       arr,
