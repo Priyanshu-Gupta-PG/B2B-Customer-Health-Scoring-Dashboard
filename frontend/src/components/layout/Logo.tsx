@@ -10,7 +10,7 @@ export function Logo({ className, compact = false }: { className?: string; compa
       </span>
       {!compact && (
         <span className="leading-tight">
-          <span className="block text-sm font-semibold tracking-tight text-text group-hover:text-white transition-colors">
+          <span className="block text-sm font-semibold tracking-tight text-text group-hover:text-text transition-colors">
             PulseScore
           </span>
           <span className="block text-[10px] font-medium uppercase tracking-wider text-text-muted">

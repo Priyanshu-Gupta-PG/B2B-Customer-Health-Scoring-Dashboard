@@ -86,7 +86,7 @@ export function AuditLogView() {
 
       <Card className="animate-fade-in-up">
         {/* Filter controls */}
-        <div className="border-b border-white/[0.06] bg-white/[0.01] grid grid-cols-1 gap-3 px-5 py-4 sm:grid-cols-2 lg:flex lg:flex-row lg:items-end">
+        <div className="border-b border-border-subtle bg-overlay grid grid-cols-1 gap-3 px-5 py-4 sm:grid-cols-2 lg:flex lg:flex-row lg:items-end">
           <div className="w-full lg:w-44">
             <Input
               id="audit-from"
@@ -170,7 +170,7 @@ export function AuditLogView() {
             <>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[42rem] text-left text-sm" aria-label="Audit log">
-                  <thead className="border-b border-white/[0.06] bg-white/[0.02] text-text-muted text-[11px] tracking-wider uppercase">
+                  <thead className="border-b border-border-subtle bg-overlay text-text-muted text-[11px] tracking-wider uppercase">
                     <tr>
                       <th scope="col" className="px-5 py-3.5 font-medium">
                         Timestamp
@@ -196,7 +196,7 @@ export function AuditLogView() {
                       const hasDelta = before != null && after != null;
 
                       return (
-                        <tr key={entry.id} className="transition-colors hover:bg-white/[0.02]">
+                        <tr key={entry.id} className="transition-colors hover:bg-overlay">
                           <td className="num text-text-muted px-5 py-3.5 text-xs whitespace-nowrap">
                             {formatDateTime(entry.created_at)}
                           </td>

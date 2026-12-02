@@ -17,7 +17,7 @@ export function AccountsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-white/[0.06] pb-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border-subtle pb-5">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-text">Customer Portfolio Directory</h1>
           <p className="text-text-muted text-xs mt-1">

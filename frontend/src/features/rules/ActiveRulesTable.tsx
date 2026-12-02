@@ -61,7 +61,7 @@ export function ActiveRulesTable({
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[40rem] text-left text-sm">
-        <thead className="border-b border-white/[0.06] bg-white/[0.02] text-text-muted text-[11px] tracking-wider uppercase">
+        <thead className="border-b border-border-subtle bg-overlay text-text-muted text-[11px] tracking-wider uppercase">
           <tr>
             <th className="px-5 py-3.5 font-medium">Telemetry Signal</th>
             <th className="px-5 py-3.5 font-medium">Engine Weight</th>
@@ -72,7 +72,7 @@ export function ActiveRulesTable({
         </thead>
         <tbody className="divide-y divide-white/[0.04]">
           {active.map((rule) => (
-            <tr key={rule.id} className="transition-colors hover:bg-white/[0.02]">
+            <tr key={rule.id} className="transition-colors hover:bg-overlay">
               <td className="px-5 py-4">
                 <p className="text-text font-semibold">{metricLabel(rule.metric_name)}</p>
                 <p className="text-text-muted mt-0.5 font-mono text-[11px]">{rule.metric_name}</p>
@@ -81,7 +81,7 @@ export function ActiveRulesTable({
                 <div className="flex items-center gap-3">
                   <span className="num text-text font-semibold w-10 text-right">{rule.weight_percentage}%</span>
                   <div
-                    className="h-2 w-32 overflow-hidden rounded-full bg-white/[0.06]"
+                    className="h-2 w-32 overflow-hidden rounded-full bg-overlay-hover"
                     aria-hidden
                   >
                     <div
@@ -106,7 +106,7 @@ export function ActiveRulesTable({
           ))}
         </tbody>
         <tfoot>
-          <tr className="border-t border-white/[0.08] bg-white/[0.02]">
+          <tr className="border-t border-border bg-overlay">
             <td className="text-text-muted px-5 py-3.5 text-xs font-semibold uppercase tracking-wider" colSpan={1}>
               Composite Allocation Total
             </td>

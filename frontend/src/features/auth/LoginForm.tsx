@@ -73,7 +73,7 @@ export function LoginForm() {
   }
 
   return (
-    <div className="card-premium relative rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl border border-white/10 animate-fade-in-up">
+    <div className="card-premium relative rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl border border-border animate-fade-in-up">
       <div className="ambient-glow-indigo pointer-events-none absolute -top-12 -right-12 size-40 rounded-full blur-3xl opacity-50" />
 
       <div className="relative z-10 flex flex-col gap-4">
@@ -88,9 +88,9 @@ export function LoginForm() {
         />
 
         <div className="relative flex items-center gap-3 py-1">
-          <div className="h-px flex-1 bg-white/[0.08]" />
+          <div className="h-px flex-1 bg-overlay-active" />
           <span className="text-[10px] font-semibold uppercase tracking-wider text-text-muted">or</span>
-          <div className="h-px flex-1 bg-white/[0.08]" />
+          <div className="h-px flex-1 bg-overlay-active" />
         </div>
 
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
@@ -145,7 +145,7 @@ export function LoginForm() {
           ) : null}
 
           {env.useMocks && (
-            <div className="mt-4 rounded-xl border border-white/[0.08] bg-surface-raised/40 p-3.5 text-xs text-text-muted space-y-2">
+            <div className="mt-4 rounded-xl border border-border bg-surface-raised/40 p-3.5 text-xs text-text-muted space-y-2">
               <div className="flex items-center gap-1.5 text-text font-medium text-[11px] uppercase tracking-wider">
                 <Sparkles className="size-3.5 text-blue-400" />
                 <span>One-Click Demo Credentials</span>
@@ -153,7 +153,7 @@ export function LoginForm() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                 <button
                   type="button"
-                  className="flex flex-col text-left rounded-lg border border-white/[0.06] bg-white/[0.02] p-2 hover:bg-white/[0.06] hover:border-white/10 transition-all cursor-pointer"
+                  className="flex flex-col text-left rounded-lg border border-border-subtle bg-overlay p-2 hover:bg-overlay-hover hover:border-border-focus transition-all cursor-pointer"
                   onClick={() => {
                     setValue("email", "admin@company.com", { shouldValidate: true });
                     setValue("password", "Admin123!", { shouldValidate: true });
@@ -168,7 +168,7 @@ export function LoginForm() {
 
                 <button
                   type="button"
-                  className="flex flex-col text-left rounded-lg border border-white/[0.06] bg-white/[0.02] p-2 hover:bg-white/[0.06] hover:border-white/10 transition-all cursor-pointer"
+                  className="flex flex-col text-left rounded-lg border border-border-subtle bg-overlay p-2 hover:bg-overlay-hover hover:border-border-focus transition-all cursor-pointer"
                   onClick={() => {
                     setValue("email", "csm@company.com", { shouldValidate: true });
                     setValue("password", "Csm12345!", { shouldValidate: true });

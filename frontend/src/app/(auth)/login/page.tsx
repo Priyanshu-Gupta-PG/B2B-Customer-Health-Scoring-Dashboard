@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Activity, Clock, TrendingUp } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { LoginForm } from "@/features/auth/LoginForm";
 import { LoginRedirect } from "@/features/auth/LoginRedirect";
 
@@ -11,7 +12,7 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen selection:bg-blue-500/20">
       {/* Brand & Editorial Showcase Panel */}
-      <aside className="relative hidden w-1/2 flex-col justify-between overflow-hidden border-r border-white/[0.08] bg-surface/90 p-12 lg:flex">
+      <aside className="relative hidden w-1/2 flex-col justify-between overflow-hidden border-r border-border bg-surface/90 p-12 lg:flex">
         {/* Ambient soft glow orbs */}
         <div
           className="pointer-events-none absolute -right-28 -top-28 size-96 rounded-full bg-blue-600/10 blur-3xl"
@@ -27,7 +28,7 @@ export default function LoginPage() {
         </div>
 
         <div className="relative z-10 max-w-lg space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs text-text-muted backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-overlay px-3 py-1 text-xs text-text-muted backdrop-blur-md">
             <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>Autonomous Risk Intelligence Engine</span>
           </div>
@@ -60,14 +61,17 @@ export default function LoginPage() {
           </dl>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between text-xs text-text-muted border-t border-white/[0.06] pt-6">
+        <div className="relative z-10 flex items-center justify-between text-xs text-text-muted border-t border-border-subtle pt-6">
           <span>PulseScore B2B Console</span>
           <span className="font-mono text-[11px] text-text-subtle">v1.0 Production Architecture</span>
         </div>
       </aside>
 
       {/* Form authentication panel */}
-      <section className="flex w-full flex-col items-center justify-center px-6 py-12 lg:w-1/2">
+      <section className="relative flex w-full flex-col items-center justify-center px-6 py-12 lg:w-1/2">
+        <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
+          <ThemeToggle />
+        </div>
         <div className="w-full max-w-sm">
           <div className="mb-8 lg:hidden">
             <Logo />
