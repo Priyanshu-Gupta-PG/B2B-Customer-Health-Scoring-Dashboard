@@ -13,22 +13,22 @@ export function CronStatusIndicator({ className, detailed = false }: { className
     running: {
       dot: "bg-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.8)] animate-pulse",
       text: "Ingestion active",
-      pill: "border-blue-500/20 bg-blue-500/10 text-blue-300",
+      pill: "border-blue-500/20 bg-blue-500/10 text-blue-600 dark:text-blue-300",
     },
     idle: {
       dot: "bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.5)]",
       text: "Pipeline idle",
-      pill: "border-emerald-500/20 bg-emerald-500/10 text-emerald-300",
+      pill: "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
     },
     stalled: {
       dot: "bg-amber-400 shadow-[0_0_6px_rgba(245,158,11,0.5)]",
       text: "Worker stalled",
-      pill: "border-amber-500/20 bg-amber-500/10 text-amber-300",
+      pill: "border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-300",
     },
     offline: {
       dot: "bg-rose-400 shadow-[0_0_6px_rgba(244,63,94,0.5)]",
       text: "API offline",
-      pill: "border-rose-500/20 bg-rose-500/10 text-rose-300",
+      pill: "border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-300",
     },
   }[state];
 

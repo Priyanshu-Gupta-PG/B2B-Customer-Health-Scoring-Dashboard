@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
+/* Class-based dark mode so dark:* utilities follow ThemeProvider (not OS preference). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* 
  * Neo-Luxury Human-Crafted Design System
  * Inspired by Linear, Stripe Press, and Awwwards-winning SaaS consoles
- * Non-neon, human-toned dark palette with warm undertones & physical depth
+ * Default: warm dark palette. Light theme overrides via html[data-theme="light"].
  */
 @theme {
   --color-primary: #3b82f6;
@@ -16,7 +19,7 @@
   --color-success: #10b981;
   --color-success-subtle: rgba(16, 185, 129, 0.12);
   
-  /* Warm Obsidian & Tactile Graphite surfaces */
+  /* Warm Obsidian & Tactile Graphite surfaces (dark default) */
   --color-bg: #090b0e;
   --color-surface: #11141a;
   --color-surface-raised: #181c24;
@@ -28,6 +31,12 @@
   --color-text: #f4f5f7;
   --color-text-muted: #949ca8;
   --color-text-subtle: #636b77;
+
+  /* Translucent overlays that flip with theme */
+  --color-overlay: rgba(255, 255, 255, 0.03);
+  --color-overlay-hover: rgba(255, 255, 255, 0.06);
+  --color-overlay-active: rgba(255, 255, 255, 0.1);
+  --color-overlay-muted: rgba(0, 0, 0, 0.3);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
@@ -41,6 +50,36 @@ html {
   scroll-behavior: smooth;
 }
 
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-subtle: rgba(37, 99, 235, 0.1);
+  --color-danger: #e11d48;
+  --color-danger-subtle: rgba(225, 29, 72, 0.1);
+  --color-warning: #d97706;
+  --color-warning-subtle: rgba(217, 119, 6, 0.1);
+  --color-success: #059669;
+  --color-success-subtle: rgba(5, 150, 105, 0.1);
+
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f8fafc;
+  --color-surface-elevated: #eef2f7;
+  --color-border: rgba(15, 23, 42, 0.1);
+  --color-border-subtle: rgba(15, 23, 42, 0.06);
+  --color-border-focus: rgba(15, 23, 42, 0.22);
+
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-text-subtle: #94a3b8;
+
+  --color-overlay: rgba(15, 23, 42, 0.03);
+  --color-overlay-hover: rgba(15, 23, 42, 0.06);
+  --color-overlay-active: rgba(15, 23, 42, 0.1);
+  --color-overlay-muted: rgba(15, 23, 42, 0.06);
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-text);
@@ -52,6 +91,13 @@ body {
     radial-gradient(ellipse 60% 30% at 80% 10%, rgba(16, 185, 129, 0.02), transparent);
   background-attachment: fixed;
   min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.07), transparent),
+    radial-gradient(ellipse 60% 30% at 85% 5%, rgba(5, 150, 105, 0.04), transparent);
 }
 
 /* Numeric data uses the mono face for precise column alignment */
@@ -72,7 +118,16 @@ body {
     inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(12px);
   border-radius: var(--radius-card);
-  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+}
+
+html[data-theme="light"] .card-premium {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -8px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
 }
 
 .card-premium-hover:hover {
@@ -82,6 +137,14 @@ body {
     0 12px 32px -4px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   transform: translateY(-2px);
+}
+
+html[data-theme="light"] .card-premium-hover:hover {
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.05),
+    0 12px 28px -8px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
 }
 
 /* Ambient glow orb for hero & metric emphasis */
@@ -95,6 +158,18 @@ body {
 
 .ambient-glow-amber {
   background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
+}
+
+html[data-theme="light"] .ambient-glow-indigo {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+}
+
+html[data-theme="light"] .ambient-glow-emerald {
+  background: radial-gradient(circle, rgba(5, 150, 105, 0.1) 0%, transparent 70%);
+}
+
+html[data-theme="light"] .ambient-glow-amber {
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.1) 0%, transparent 70%);
 }
 
 /* Keyframe animations */
@@ -175,6 +250,11 @@ body {
   animation: shimmer 1.6s infinite ease-in-out;
 }
 
+html[data-theme="light"] .skeleton {
+  background: linear-gradient(90deg, #e8edf4 0%, #f8fafc 50%, #e8edf4 100%);
+  background-size: 800px 100%;
+}
+
 @keyframes shimmer {
   0% { background-position: -400px 0; }
   100% { background-position: 400px 0; }
@@ -198,6 +278,14 @@ button:active:not(:disabled) {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.22);
+  background-clip: padding-box;
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  background-clip: padding-box;
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.28);
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-track {

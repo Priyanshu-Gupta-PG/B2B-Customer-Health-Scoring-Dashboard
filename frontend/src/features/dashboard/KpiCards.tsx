@@ -42,7 +42,7 @@ export function KpiCards({
         icon={<Building2 className="text-blue-400 size-4" aria-hidden />}
         glowClass="ambient-glow-indigo"
       >
-        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-3 text-xs text-text-muted">
+        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-border-subtle pt-3 text-xs text-text-muted">
           <span className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-blue-400" />
             100% telemetry synced
@@ -61,7 +61,7 @@ export function KpiCards({
         glowClass="ambient-glow-amber"
       >
         {/* Risk proportion progress bar */}
-        <div className="mt-3.5 space-y-1.5 border-t border-white/[0.06] pt-3">
+        <div className="mt-3.5 space-y-1.5 border-t border-border-subtle pt-3">
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-raised flex">
             <div
               className="h-full bg-rose-500 transition-all duration-700 ease-out"
@@ -94,7 +94,7 @@ export function KpiCards({
         icon={<Activity className="text-emerald-400 size-4" aria-hidden />}
         glowClass="ambient-glow-emerald"
       >
-        <div className="mt-3.5 flex items-center justify-between border-t border-white/[0.06] pt-3">
+        <div className="mt-3.5 flex items-center justify-between border-t border-border-subtle pt-3">
           <StatusBadge score={summary.average_score} size="sm" />
           <span className="text-[11px] text-text-muted font-mono">
             {summary.average_score >= 71 ? "Optimal" : summary.average_score >= 31 ? "Attention Required" : "Action Needed"}
@@ -113,7 +113,7 @@ export function KpiCards({
         }
         icon={<RefreshCw className="text-text-muted size-4" aria-hidden />}
       >
-        <div className="mt-3.5 flex items-center justify-between border-t border-white/[0.06] pt-3">
+        <div className="mt-3.5 flex items-center justify-between border-t border-border-subtle pt-3">
           <CronStatusIndicator />
           <span className="text-[11px] text-text-subtle font-mono">Every 15m</span>
         </div>
@@ -156,7 +156,7 @@ function KpiCard({
           <p className="text-text-muted text-[11px] leading-snug font-semibold tracking-wider uppercase">
             {label}
           </p>
-          <div className="flex size-7 items-center justify-center rounded-lg bg-white/[0.04] border border-white/[0.06] shadow-sm">
+          <div className="flex size-7 items-center justify-center rounded-lg bg-overlay-hover border border-border-subtle shadow-sm">
             {icon}
           </div>
         </div>

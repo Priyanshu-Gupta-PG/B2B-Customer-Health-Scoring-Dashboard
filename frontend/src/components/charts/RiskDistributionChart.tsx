@@ -31,7 +31,7 @@ function RiskTooltip({
   if (!active || !payload?.length) return null;
   const slice = payload[0];
   return (
-    <div className="card-premium rounded-xl px-3.5 py-2.5 text-xs shadow-xl border border-white/10 backdrop-blur-md">
+    <div className="card-premium rounded-xl px-3.5 py-2.5 text-xs shadow-xl border border-border backdrop-blur-md">
       <div className="flex items-center gap-2">
         <span className="size-2 rounded-full" style={{ backgroundColor: slice.payload?.fill }} />
         <p className="text-text font-medium">{slice.name}</p>
@@ -99,7 +99,7 @@ export function RiskDistributionChart({
           return (
             <li
               key={slice.name}
-              className="group relative rounded-xl border border-white/[0.06] bg-surface-raised/40 p-2.5 transition-all duration-200 hover:border-white/10 hover:bg-surface-raised"
+              className="group relative rounded-xl border border-border-subtle bg-surface-raised/40 p-2.5 transition-all duration-200 hover:border-border-focus hover:bg-surface-raised"
             >
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-text-muted flex items-center gap-1.5 font-medium">
@@ -116,7 +116,7 @@ export function RiskDistributionChart({
                 {formatNumber(slice.value)}
               </p>
               {/* Progress track */}
-              <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-white/[0.04]">
+              <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-overlay-hover">
                 <div
                   className="h-full rounded-full transition-all duration-500"
                   style={{ width: `${pct}%`, backgroundColor: slice.fill }}

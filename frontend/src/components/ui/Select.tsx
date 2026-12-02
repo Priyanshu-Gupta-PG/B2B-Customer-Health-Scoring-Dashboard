@@ -27,7 +27,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
             "h-9 w-full appearance-none rounded-lg border bg-surface-raised/50 pl-3 pr-9 text-xs text-text transition-all duration-150 focus:outline-none focus:ring-2 disabled:opacity-50 cursor-pointer",
             error
               ? "border-rose-500/50 focus:border-rose-500 focus:ring-rose-500/20"
-              : "border-white/[0.08] focus:border-blue-500/50 focus:ring-blue-500/20 hover:border-white/[0.14]",
+              : "border-border focus:border-blue-500/50 focus:ring-blue-500/20 hover:border-border-focus",
             className,
           )}
           {...props}

@@ -47,17 +47,17 @@ export function AccountMetricsList({ metrics }: { metrics: AccountMetric[] }) {
                 label: metric.source_api,
                 icon: Layers,
                 color: "text-text-muted",
-                badge: "border-white/10 bg-white/5 text-text-muted",
+                badge: "border-border bg-overlay text-text-muted",
               };
               const Icon = meta.icon;
 
               return (
                 <li
                   key={metric.id}
-                  className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between transition-colors hover:bg-white/[0.02]"
+                  className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between transition-colors hover:bg-overlay"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface-raised border border-white/[0.08]">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface-raised border border-border">
                       <Icon className={`size-4 ${meta.color}`} />
                     </div>
                     <div>

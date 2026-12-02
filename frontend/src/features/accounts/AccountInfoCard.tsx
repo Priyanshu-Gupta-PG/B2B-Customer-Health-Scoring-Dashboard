@@ -23,7 +23,7 @@ export function AccountInfoCard({ account }: { account: AccountDetail }) {
       />
       <CardBody className="space-y-6 flex-1 flex flex-col justify-between">
         {/* Radial Circular Health Gauge */}
-        <div className="flex items-center gap-5 rounded-xl border border-white/[0.06] bg-surface-raised/40 p-4">
+        <div className="flex items-center gap-5 rounded-xl border border-border-subtle bg-surface-raised/40 p-4">
           <div className="relative size-24 shrink-0">
             <svg className="size-full -rotate-90" viewBox="0 0 100 100">
               <circle
@@ -68,7 +68,7 @@ export function AccountInfoCard({ account }: { account: AccountDetail }) {
 
         {/* Detailed Metadata Fields */}
         <div className="grid grid-cols-2 gap-3.5 text-xs">
-          <div className="rounded-lg border border-white/[0.04] bg-white/[0.02] p-2.5">
+          <div className="rounded-lg border border-border-subtle bg-overlay p-2.5">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
               <DollarSign className="size-3 text-emerald-400" />
               Annual Contract
@@ -78,7 +78,7 @@ export function AccountInfoCard({ account }: { account: AccountDetail }) {
             </p>
           </div>
 
-          <div className="rounded-lg border border-white/[0.04] bg-white/[0.02] p-2.5">
+          <div className="rounded-lg border border-border-subtle bg-overlay p-2.5">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
               <Shield className="size-3 text-blue-400" />
               Tier Plan
@@ -86,7 +86,7 @@ export function AccountInfoCard({ account }: { account: AccountDetail }) {
             <p className="text-sm font-semibold text-text mt-1">{account.plan}</p>
           </div>
 
-          <div className="rounded-lg border border-white/[0.04] bg-white/[0.02] p-2.5">
+          <div className="rounded-lg border border-border-subtle bg-overlay p-2.5">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
               <Globe className="size-3 text-text-muted" />
               Domain
@@ -94,7 +94,7 @@ export function AccountInfoCard({ account }: { account: AccountDetail }) {
             <p className="text-xs font-medium text-text mt-1 truncate font-mono">{account.domain}</p>
           </div>
 
-          <div className="rounded-lg border border-white/[0.04] bg-white/[0.02] p-2.5">
+          <div className="rounded-lg border border-border-subtle bg-overlay p-2.5">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
               <User className="size-3 text-text-muted" />
               Owner CSM
@@ -104,7 +104,7 @@ export function AccountInfoCard({ account }: { account: AccountDetail }) {
         </div>
 
         {/* Timestamps */}
-        <div className="border-t border-white/[0.06] pt-3 text-[11px] text-text-muted space-y-1">
+        <div className="border-t border-border-subtle pt-3 text-[11px] text-text-muted space-y-1">
           <div className="flex justify-between">
             <span>Customer since</span>
             <span className="text-text">{formatDate(account.created_at)}</span>

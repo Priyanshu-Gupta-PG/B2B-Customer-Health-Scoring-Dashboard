@@ -43,7 +43,7 @@ export function TopAtRiskTable({ accounts }: { accounts: AccountSummary[] }) {
         <CardBody className="overflow-x-auto p-0">
           <table className="w-full min-w-[36rem] text-sm">
             <thead>
-              <tr className="border-b border-white/[0.06] bg-white/[0.02] text-text-muted text-left text-[11px] tracking-wider uppercase">
+              <tr className="border-b border-border-subtle bg-overlay text-text-muted text-left text-[11px] tracking-wider uppercase">
                 <th className="px-5 py-3 font-medium">Company</th>
                 <th className="px-5 py-3 font-medium">Score</th>
                 <th className="px-5 py-3 font-medium">Status</th>
@@ -76,7 +76,7 @@ export function TopAtRiskTable({ accounts }: { accounts: AccountSummary[] }) {
                     tabIndex={0}
                     role="link"
                     aria-label={`Open ${account.company_name}`}
-                    className="group cursor-pointer transition-colors duration-150 hover:bg-white/[0.04] focus-visible:bg-white/[0.04] focus-visible:outline-none"
+                    className="group cursor-pointer transition-colors duration-150 hover:bg-overlay-hover focus-visible:bg-overlay-hover focus-visible:outline-none"
                     onClick={() => router.push(`/accounts/${account.id}`)}
                     onKeyDown={(event) => {
                       if (event.key === "Enter" || event.key === " ") {
@@ -88,10 +88,10 @@ export function TopAtRiskTable({ accounts }: { accounts: AccountSummary[] }) {
                     {/* Company Name with Avatar */}
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">
-                        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-surface-raised border border-white/[0.08] text-[11px] font-medium text-text-muted">
+                        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-surface-raised border border-border text-[11px] font-medium text-text-muted">
                           {initials}
                         </span>
-                        <span className="text-text font-medium group-hover:text-white transition-colors">
+                        <span className="text-text font-medium group-hover:text-text transition-colors">
                           {account.company_name}
                         </span>
                       </div>
@@ -103,7 +103,7 @@ export function TopAtRiskTable({ accounts }: { accounts: AccountSummary[] }) {
                         <span className={`num font-semibold text-sm ${scoreTextClass(account.current_score)}`}>
                           {account.current_score}
                         </span>
-                        <div className="h-1.5 w-16 overflow-hidden rounded-full bg-white/[0.06]">
+                        <div className="h-1.5 w-16 overflow-hidden rounded-full bg-overlay-hover">
                           <div
                             className={`h-full rounded-full transition-all duration-500 ${scoreColor}`}
                             style={{ width: `${account.current_score}%` }}
@@ -129,7 +129,7 @@ export function TopAtRiskTable({ accounts }: { accounts: AccountSummary[] }) {
 
                     {/* Action Arrow */}
                     <td className="px-3 py-3.5 text-text-muted">
-                      <ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white" aria-hidden />
+                      <ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-text" aria-hidden />
                     </td>
                   </tr>
                 );

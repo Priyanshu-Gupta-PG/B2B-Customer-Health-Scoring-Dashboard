@@ -42,7 +42,7 @@ export function ScoringRulesScreen() {
       />
 
       {/* Formula Explainer Card */}
-      <div className="rounded-xl border border-white/[0.08] bg-surface-raised/40 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in-up">
+      <div className="rounded-xl border border-border bg-surface-raised/40 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in-up">
         <div className="flex items-start gap-3.5">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
             <Calculator className="size-4" />
@@ -55,7 +55,7 @@ export function ScoringRulesScreen() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 self-start md:self-auto rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-xs font-mono text-text-muted">
+        <div className="flex items-center gap-2 self-start md:self-auto rounded-lg border border-border bg-overlay-muted px-3 py-2 text-xs font-mono text-text-muted">
           <span className="text-blue-300">Score</span> = <span className="text-text">Σ(Normalized × Weight)</span>
         </div>
       </div>

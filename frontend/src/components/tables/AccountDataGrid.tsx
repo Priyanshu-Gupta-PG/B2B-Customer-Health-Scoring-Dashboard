@@ -56,10 +56,10 @@ const columns = helper.columns([
         .toUpperCase();
       return (
         <div className="flex items-center gap-2.5">
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-surface-raised border border-white/[0.08] text-[11px] font-medium text-text-muted">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-surface-raised border border-border text-[11px] font-medium text-text-muted">
             {initials}
           </span>
-          <span className="font-medium text-text group-hover:text-white transition-colors">{name}</span>
+          <span className="font-medium text-text group-hover:text-text transition-colors">{name}</span>
         </div>
       );
     },
@@ -74,7 +74,7 @@ const columns = helper.columns([
       return (
         <div className="flex items-center gap-2.5">
           <span className={`num text-sm font-semibold w-7 ${scoreTextClass(score)}`}>{score}</span>
-          <div className="h-1.5 w-16 overflow-hidden rounded-full bg-white/[0.06]">
+          <div className="h-1.5 w-16 overflow-hidden rounded-full bg-overlay-hover">
             <div
               className={`h-full rounded-full transition-all duration-300 ${barColor}`}
               style={{ width: `${score}%` }}
@@ -161,7 +161,7 @@ export function AccountDataGrid({
   return (
     <Card className="animate-fade-in-up">
       {/* Search and Filters toolbar */}
-      <div className="flex flex-col gap-3 border-b border-white/[0.06] bg-white/[0.01] px-5 py-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-border-subtle bg-overlay px-5 py-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-end">
           <div className="min-w-0 flex-1 sm:max-w-sm">
             <Input
@@ -210,7 +210,7 @@ export function AccountDataGrid({
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-            <thead className="border-b border-white/[0.06] bg-white/[0.02] text-[11px] font-medium uppercase tracking-wider text-text-muted">
+            <thead className="border-b border-border-subtle bg-overlay text-[11px] font-medium uppercase tracking-wider text-text-muted">
               {table.getHeaderGroups().map((group) => (
                 <tr key={group.id}>
                   {group.headers.map((header) => {
@@ -221,7 +221,7 @@ export function AccountDataGrid({
                         {header.isPlaceholder ? null : sortable ? (
                           <button
                             type="button"
-                            className="group inline-flex items-center gap-1.5 text-left hover:text-white transition-colors cursor-pointer select-none"
+                            className="group inline-flex items-center gap-1.5 text-left hover:text-text transition-colors cursor-pointer select-none"
                             onClick={header.column.getToggleSortingHandler()}
                           >
                             <table.FlexRender header={header} />
@@ -241,7 +241,7 @@ export function AccountDataGrid({
                 <tr
                   key={row.id}
                   tabIndex={0}
-                  className="group cursor-pointer transition-colors duration-150 hover:bg-white/[0.04] focus-visible:bg-white/[0.04] focus-visible:outline-none"
+                  className="group cursor-pointer transition-colors duration-150 hover:bg-overlay-hover focus-visible:bg-overlay-hover focus-visible:outline-none"
                   onClick={() => router.push(`/accounts/${row.original.id}`)}
                   onKeyDown={(event) => {
                     if (event.key === "Enter" || event.key === " ") {

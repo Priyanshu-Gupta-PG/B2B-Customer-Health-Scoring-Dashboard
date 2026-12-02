@@ -66,7 +66,7 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
         breadcrumb={
           <Link
             href="/accounts"
-            className="group inline-flex items-center gap-1.5 text-xs font-medium text-text-muted hover:text-white transition-colors"
+            className="group inline-flex items-center gap-1.5 text-xs font-medium text-text-muted hover:text-text transition-colors"
           >
             <ArrowLeft className="size-3 transition-transform duration-200 group-hover:-translate-x-0.5" />
             <span>Accounts Directory</span>
@@ -104,7 +104,7 @@ export function AccountDetailPage({ accountId }: { accountId: string }) {
               </p>
             </div>
           </div>
-          <Link href="/rules" className="shrink-0 text-xs font-medium text-amber-300 hover:text-white underline">
+          <Link href="/rules" className="shrink-0 text-xs font-medium text-amber-300 hover:text-text underline">
             Review scoring formula
           </Link>
         </div>

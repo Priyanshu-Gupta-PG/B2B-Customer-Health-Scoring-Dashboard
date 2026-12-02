@@ -89,7 +89,7 @@ export function PlaybooksView() {
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] text-left text-sm">
-                <thead className="border-b border-white/[0.06] bg-white/[0.02] text-[11px] uppercase tracking-wider text-text-muted">
+                <thead className="border-b border-border-subtle bg-overlay text-[11px] uppercase tracking-wider text-text-muted">
                   <tr>
                     <th className="px-4 py-3 font-medium">Account</th>
                     <th className="px-4 py-3 font-medium">Task</th>
@@ -101,7 +101,7 @@ export function PlaybooksView() {
                 </thead>
                 <tbody>
                   {rows.map((task) => (
-                    <tr key={task.id} className="border-b border-white/[0.04] last:border-0">
+                    <tr key={task.id} className="border-b border-border-subtle last:border-0">
                       <td className="px-4 py-3">
                         <Link href={`/accounts/${task.account_id}`} className="font-medium text-text hover:text-blue-300">
                           {task.company_name}
@@ -141,7 +141,7 @@ export function PlaybooksView() {
                 </tbody>
               </table>
             </div>
-            <div className="border-t border-white/[0.06] px-4 py-3">
+            <div className="border-t border-border-subtle px-4 py-3">
               <Pagination
                 pageIndex={pageIndex}
                 pageCount={pageCount}

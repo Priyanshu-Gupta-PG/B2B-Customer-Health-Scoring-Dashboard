@@ -117,7 +117,7 @@ function RangeToggle({
   disabled?: boolean;
 }) {
   return (
-    <div className="inline-flex rounded-lg border border-white/[0.08] bg-white/[0.03] p-0.5" role="group" aria-label="History range">
+    <div className="inline-flex rounded-lg border border-border bg-overlay p-0.5" role="group" aria-label="History range">
       {HISTORY_RANGES.map((range) => {
         const active = range === days;
         return (
@@ -130,8 +130,8 @@ function RangeToggle({
             className={cn(
               "h-7 rounded-md px-2.5 text-xs font-medium transition-all duration-150 disabled:opacity-40 cursor-pointer select-none",
               active
-                ? "bg-white/[0.1] text-white shadow-sm border border-white/[0.08]"
-                : "text-text-muted hover:text-text hover:bg-white/[0.04]",
+                ? "bg-overlay-active text-text shadow-sm border border-border"
+                : "text-text-muted hover:text-text hover:bg-overlay-hover",
             )}
           >
             {RANGE_LABEL[range]}
@@ -159,10 +159,10 @@ function ScoreTooltip({
   if (!active || !payload?.length || !label) return null;
   const score = payload[0]?.value ?? 0;
   return (
-    <div className="card-premium rounded-xl px-3.5 py-2.5 text-xs shadow-xl border border-white/10 backdrop-blur-md">
+    <div className="card-premium rounded-xl px-3.5 py-2.5 text-xs shadow-xl border border-border backdrop-blur-md">
       <p className="text-text-muted text-[11px]">{formatAxisDate(label)}</p>
       <div className="mt-1 flex items-center gap-2">
-        <span className="num text-base font-bold text-white">{score}</span>
+        <span className="num text-base font-bold text-text">{score}</span>
         <StatusBadge score={score} size="sm" />
       </div>
     </div>

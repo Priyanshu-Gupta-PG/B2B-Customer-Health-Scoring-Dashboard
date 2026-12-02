@@ -36,7 +36,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             "h-9 w-full rounded-lg border bg-surface-raised/50 px-3 text-xs text-text placeholder:text-text-subtle transition-all duration-150 focus:outline-none focus:ring-2 disabled:opacity-50",
             error
               ? "border-rose-500/50 focus:border-rose-500 focus:ring-rose-500/20"
-              : "border-white/[0.08] focus:border-blue-500/50 focus:ring-blue-500/20 hover:border-white/[0.14]",
+              : "border-border focus:border-blue-500/50 focus:ring-blue-500/20 hover:border-border-focus",
             leading && "pl-9",
             trailing && "pr-9",
             className,

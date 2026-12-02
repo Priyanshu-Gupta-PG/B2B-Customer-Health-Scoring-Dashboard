@@ -114,14 +114,14 @@ export function EditScoringAlgorithmModal({
         {serverError && <AlertBanner>{serverError}</AlertBanner>}
 
         {/* Live Visual Allocation Bar */}
-        <div className="rounded-xl border border-white/[0.08] bg-surface-raised/40 p-4 space-y-2">
+        <div className="rounded-xl border border-border bg-surface-raised/40 p-4 space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-text">Weight Allocation Gauge</span>
             <span className={cn("num font-bold", totalInvalid ? "text-rose-400" : "text-emerald-400")}>
               {total}% / 100%
             </span>
           </div>
-          <div className="h-3 w-full overflow-hidden rounded-full bg-white/[0.06] flex">
+          <div className="h-3 w-full overflow-hidden rounded-full bg-overlay-hover flex">
             {rules.map((rule, index) => {
               const row = watched[index];
               const weight = row?.is_active ? Number(row.weight_percentage) || 0 : 0;
@@ -147,7 +147,7 @@ export function EditScoringAlgorithmModal({
         <div
           className={cn(
             "overflow-hidden rounded-xl border transition-colors",
-            totalInvalid ? "border-rose-500/30" : "border-white/[0.08]",
+            totalInvalid ? "border-rose-500/30" : "border-border",
           )}
         >
           <ul className="divide-y divide-white/[0.06]">
@@ -161,7 +161,7 @@ export function EditScoringAlgorithmModal({
                   key={rule.id}
                   className={cn(
                     "flex flex-col gap-3 p-4 transition-all duration-200",
-                    inactive ? "opacity-40 bg-black/20" : "bg-white/[0.01]",
+                    inactive ? "opacity-40 bg-overlay-muted" : "bg-overlay",
                   )}
                 >
                   <input type="hidden" {...register(`rules.${index}.id`)} />

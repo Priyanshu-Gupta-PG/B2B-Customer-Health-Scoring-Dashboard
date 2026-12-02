@@ -115,7 +115,7 @@ function HealthStatusGrid({ data, isAdmin }: { data: HealthResponse; isAdmin: bo
         />
         <CardBody className="space-y-5">
           <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-xl border border-white/[0.06] bg-surface-raised/40 p-3.5">
+            <div className="rounded-xl border border-border-subtle bg-surface-raised/40 p-3.5">
               <p className="text-text-muted text-[11px] font-semibold uppercase tracking-wider">Last Sync Run</p>
               <p className="text-text mt-1 text-sm font-semibold truncate">
                 {data.last_ingestion_at ? formatRelative(data.last_ingestion_at) : "Waiting"}
@@ -125,7 +125,7 @@ function HealthStatusGrid({ data, isAdmin }: { data: HealthResponse; isAdmin: bo
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/[0.06] bg-surface-raised/40 p-3.5">
+            <div className="rounded-xl border border-border-subtle bg-surface-raised/40 p-3.5">
               <p className="text-text-muted text-[11px] font-semibold uppercase tracking-wider">Next Scheduled Sync</p>
               <p className="text-text mt-1 text-sm font-semibold truncate">
                 {data.next_ingestion_at ? formatRelative(data.next_ingestion_at) : "—"}
@@ -136,7 +136,7 @@ function HealthStatusGrid({ data, isAdmin }: { data: HealthResponse; isAdmin: bo
             </div>
           </div>
 
-          <div className="border-t border-white/[0.06] pt-4 text-xs text-text-muted flex items-center justify-between">
+          <div className="border-t border-border-subtle pt-4 text-xs text-text-muted flex items-center justify-between">
             <span>Cadence: <span className="font-mono text-text">*/15 * * * *</span> (Every 15 min)</span>
             {!isAdmin && (
               <span className="text-[11px] text-amber-400">Admin privileges required to force sync</span>
@@ -174,7 +174,7 @@ function HealthStatusGrid({ data, isAdmin }: { data: HealthResponse; isAdmin: bo
         />
         <CardBody className="space-y-4">
           <dl className="grid gap-4 sm:grid-cols-2 text-sm">
-            <div className="rounded-xl border border-white/[0.06] bg-surface-raised/40 p-3.5">
+            <div className="rounded-xl border border-border-subtle bg-surface-raised/40 p-3.5">
               <dt className="text-text-muted text-[11px] font-semibold uppercase tracking-wider">Overall API Health</dt>
               <dd className="text-text mt-1 text-sm font-semibold capitalize flex items-center gap-1.5">
                 <CheckCircle2 className="size-4 text-emerald-400" />
@@ -182,12 +182,12 @@ function HealthStatusGrid({ data, isAdmin }: { data: HealthResponse; isAdmin: bo
               </dd>
             </div>
 
-            <div className="rounded-xl border border-white/[0.06] bg-surface-raised/40 p-3.5">
+            <div className="rounded-xl border border-border-subtle bg-surface-raised/40 p-3.5">
               <dt className="text-text-muted text-[11px] font-semibold uppercase tracking-wider">Engine Uptime</dt>
               <dd className="num text-text mt-1 text-sm font-semibold">{formatUptime(data.uptime_seconds)}</dd>
             </div>
 
-            <div className="sm:col-span-2 rounded-xl border border-white/[0.06] bg-surface-raised/40 p-3.5 flex items-center justify-between">
+            <div className="sm:col-span-2 rounded-xl border border-border-subtle bg-surface-raised/40 p-3.5 flex items-center justify-between">
               <div>
                 <dt className="text-text-muted text-[11px] font-semibold uppercase tracking-wider">PostgreSQL Connection</dt>
                 <dd className="text-text mt-1 text-xs font-mono">

@@ -3,9 +3,9 @@ import { getStatusTier } from "@/lib/status";
 import { cn } from "@/lib/cn";
 
 const styles: Record<HealthStatus, string> = {
-  Critical: "bg-danger/10 text-rose-300 ring-danger/20 border-danger/30 shadow-[0_0_12px_rgba(244,63,94,0.1)]",
-  "At-Risk": "bg-warning/10 text-amber-300 ring-warning/20 border-warning/30 shadow-[0_0_12px_rgba(245,158,11,0.1)]",
-  Healthy: "bg-success/10 text-emerald-300 ring-success/20 border-success/30 shadow-[0_0_12px_rgba(16,185,129,0.1)]",
+  Critical: "bg-danger/10 text-rose-700 dark:text-rose-300 ring-danger/20 border-danger/30 shadow-[0_0_12px_rgba(244,63,94,0.1)]",
+  "At-Risk": "bg-warning/10 text-amber-700 dark:text-amber-300 ring-warning/20 border-warning/30 shadow-[0_0_12px_rgba(245,158,11,0.1)]",
+  Healthy: "bg-success/10 text-emerald-700 dark:text-emerald-300 ring-success/20 border-success/30 shadow-[0_0_12px_rgba(16,185,129,0.1)]",
 };
 
 const dot: Record<HealthStatus, string> = {
