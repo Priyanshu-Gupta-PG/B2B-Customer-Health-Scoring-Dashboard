@@ -2,15 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronDown, LogOut, ShieldCheck, User } from "lucide-react";
+import { ChevronDown, LogOut, Moon, ShieldCheck, Sun, User } from "lucide-react";
 import { useAuth } from "@/features/auth/AuthProvider";
+import { useTheme } from "@/features/theme/ThemeProvider";
 import { cn } from "@/lib/cn";
 
 export function UserMenu() {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const isLight = theme === "light";
 
   useEffect(() => {
     if (!open) return;
@@ -65,11 +68,24 @@ export function UserMenu() {
             type="button"
             role="menuitem"
             onClick={() => {
+              toggleTheme();
+              setOpen(false);
+            }}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-text hover:bg-overlay-hover transition-colors cursor-pointer mt-1"
+          >
+            {isLight ? <Moon className="size-3.5 text-blue-500" /> : <Sun className="size-3.5 text-blue-500" />}
+            <span>{isLight ? "Switch to dark theme" : "Switch to light theme"}</span>
+          </button>
+
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
               setOpen(false);
               logout();
               router.replace("/login");
             }}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-text hover:bg-overlay-hover hover:text-text transition-colors cursor-pointer mt-1"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-text hover:bg-overlay-hover transition-colors cursor-pointer"
           >
             <LogOut className="size-3.5 text-rose-400" />
             <span>Sign out of session</span>

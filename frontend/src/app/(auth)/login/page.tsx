@@ -70,7 +70,7 @@ export default function LoginPage() {
       {/* Form authentication panel */}
       <section className="relative flex w-full flex-col items-center justify-center px-6 py-12 lg:w-1/2">
         <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
-          <ThemeToggle />
+          <ThemeToggle showLabel />
         </div>
         <div className="w-full max-w-sm">
           <div className="mb-8 lg:hidden">

@@ -70,7 +70,8 @@ export function TopNav() {
         {/* Right side controls */}
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <CronStatusIndicator className="hidden sm:inline-flex" />
-          <ThemeToggle />
+          <ThemeToggle showLabel className="hidden sm:inline-flex" />
+          <ThemeToggle className="sm:hidden" />
           <UserMenu />
           <button
             type="button"
