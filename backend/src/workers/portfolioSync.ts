@@ -44,7 +44,7 @@ async function applyMetrics(accountId: string, metrics: CatalogAccount["metrics"
  * Replace the dashboard portfolio with the account catalog from the three mock websites,
  * apply their live metrics, recalculate scores, and backfill history when needed.
  */
-export async function replacePortfolioFromMockWebsites(opts?: { backfillHistory?: boolean }) {
+export async function replacePortfolioFromMockWebsites(_opts?: { backfillHistory?: boolean }) {
   const catalog = await fetchCatalogFromMockSources();
   const catalogIds = catalog.map((a) => a.id);
   const recordedAt = new Date();
@@ -78,9 +78,6 @@ export async function replacePortfolioFromMockWebsites(opts?: { backfillHistory?
     }
   });
 
-  // companyName is unique — if an upsert failed due to rename collisions, fix by updating names first.
-  // (Handled above via deleteMany of non-catalog ids before upsert.)
-
   let applied = 0;
   for (const account of catalog) {
     await applyMetrics(account.id, account.metrics, recordedAt);
@@ -88,18 +85,22 @@ export async function replacePortfolioFromMockWebsites(opts?: { backfillHistory?
   }
 
   const { accounts: scored } = await recalculateAll();
-  let historyInserted = 0;
-  if (opts?.backfillHistory) {
-    const history = await backfillScoreHistory(90);
-    historyInserted = history.inserted;
-  }
+  // Always fill missing 30/60/90-day points so account detail charts work for demo-* ids.
+  // backfillScoreHistory only inserts gaps and is cheap once history exists.
+  const history = await backfillScoreHistory(90);
 
   logger.info(
-    { catalog: catalog.length, applied, scored, historyInserted },
+    { catalog: catalog.length, applied, scored, historyInserted: history.inserted },
     "Portfolio replaced from mock websites",
   );
 
-  return { catalog: catalog.length, applied, scored, historyInserted, accounts: catalog };
+  return {
+    catalog: catalog.length,
+    applied,
+    scored,
+    historyInserted: history.inserted,
+    accounts: catalog,
+  };
 }
 
 /** True when the DB still holds the old locally-generated Meridian/Vandelay-style portfolio. */

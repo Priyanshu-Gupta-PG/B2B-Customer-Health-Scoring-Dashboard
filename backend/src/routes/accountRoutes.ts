@@ -13,7 +13,13 @@ const listQuery = z.object({
   offset: z.coerce.number().int().min(0).default(0),
 });
 
-const uuid = z.string().uuid();
+/** Mock-website catalog ids are slugs like `demo-wonka`; legacy seed used UUIDs. */
+const accountId = z
+  .string()
+  .trim()
+  .min(1)
+  .max(128)
+  .regex(/^[A-Za-z0-9._:-]+$/, "Invalid account id");
 
 accountRouter.get("/", async (req, res, next) => {
   try {
@@ -26,7 +32,7 @@ accountRouter.get("/", async (req, res, next) => {
 
 accountRouter.get("/:id/history", async (req, res, next) => {
   try {
-    const id = uuid.parse(req.params.id);
+    const id = accountId.parse(req.params.id);
     const days = z.coerce.number().int().min(1).max(90).default(30).parse(req.query.days ?? 30);
     const history = await getAccountHistory(id, days);
     if (!history) throw new HttpError(404, "Not Found", "Account not found.");
@@ -38,7 +44,7 @@ accountRouter.get("/:id/history", async (req, res, next) => {
 
 accountRouter.get("/:id", async (req, res, next) => {
   try {
-    const id = uuid.parse(req.params.id);
+    const id = accountId.parse(req.params.id);
     const account = await getAccount(id);
     if (!account) throw new HttpError(404, "Not Found", "Account not found.");
     res.json(account);
